@@ -1,0 +1,24 @@
+{
+  "name": "calm-2048",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm, minimal 2048 for Android.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node scripts/make-icons.mjs",
+    "serve": "python3 -m http.server 5173 --directory www"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.10",
+    "@capacitor/app": "7.1.2",
+    "@capacitor/core": "7.6.10",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/share": "7.0.4",
+    "@capacitor/status-bar": "7.0.6"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "7.6.10"
+  }
+}

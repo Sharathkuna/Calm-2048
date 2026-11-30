@@ -1,0 +1,9 @@
+{
+  "appId": "com.calm2048.app",
+  "appName": "Calm 2048",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F4F1EC",
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}

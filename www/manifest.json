@@ -1,0 +1,9 @@
+{
+  "name": "Calm 2048",
+  "short_name": "2048",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1EC",
+  "theme_color": "#F4F1EC"
+}

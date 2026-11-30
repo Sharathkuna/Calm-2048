@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F1EC">
+  <script>
+    // Apply the saved Light/Dark choice before first paint (no flash).
+    try {
+      var t = JSON.parse(localStorage.getItem("calm2048.theme"));
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <title>Calm 2048</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ---------- Home ---------- -->
+  <section class="screen home active" id="home" aria-label="Home">
+    <div class="home-inner">
+      <div class="logo" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="home-title">2048</h1>
+      <p class="tagline">A calm little puzzle.</p>
+
+      <div class="profile">
+        <label class="label" for="name-input">Your name</label>
+        <input id="name-input" type="text" maxlength="20" autocomplete="off" autocapitalize="words"
+               spellcheck="false" placeholder="Player" enterkeyhint="go">
+        <div class="home-stats">
+          <div class="stat"><span class="label">Best score</span><strong id="home-best">0</strong></div>
+          <div class="stat"><span class="label">Last game</span><strong id="home-last">—</strong></div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button class="solid" id="start" type="button">Start game</button>
+        <p class="resume-info" id="resume-info" hidden></p>
+        <button class="ghost" id="new-from-home" type="button" hidden>New game</button>
+      </div>
+
+      <div class="appearance">
+        <span class="label" id="appearance-label">Appearance</span>
+        <div class="segmented" role="group" aria-labelledby="appearance-label">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- Game ---------- -->
+  <section class="screen game" id="game" aria-label="Game" hidden>
+    <main class="app">
+      <header class="top">
+        <div class="title-wrap">
+          <p class="player" id="player-name">Player</p>
+          <h1 class="title">2048</h1>
+        </div>
+        <div class="scores">
+          <div class="card" id="score-card">
+            <span class="label">Score</span>
+            <span class="value" id="score">0</span>
+          </div>
+          <div class="card">
+            <span class="label">Best</span>
+            <span class="value" id="best">0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="sub">
+        <button class="ghost" id="home-btn" type="button">‹ Home</button>
+        <div class="timer" role="timer" aria-label="Time">
+          <span class="label">Time</span>
+          <span class="timer-value" id="time">0:00</span>
+        </div>
+        <button class="ghost" id="new-game" type="button">New game</button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="Game board">
+          <div class="cells" aria-hidden="true"></div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay-inner">
+            <p class="overlay-title">No more moves</p>
+            <p class="overlay-score">Score <strong id="final-score">0</strong></p>
+            <p class="overlay-best" id="final-best"></p>
+            <div class="overlay-actions">
+              <button class="solid" id="try-again" type="button">Restart</button>
+              <div class="overlay-row">
+                <button class="ghost share-btn" id="share" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                  Share
+                </button>
+                <button class="ghost" id="overlay-home" type="button">Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </div>
+    </main>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
